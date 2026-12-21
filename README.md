@@ -31,6 +31,11 @@
 
 更新驱动时，请从对应版本的完整 FinaSU 仓库同步提交数、标签、短提交号和分支信息。Linux 内核自身使用本仓库的提交号和时间戳。上面的镜像哈希与开机记录仅对应原始实测构建。
 
+## 代码贡献者
+
+- [starlight196](https://github.com/starlight196) 负责仓库维护和 RMX3708 真机测试。
+- [OpenAI Codex](https://github.com/codex)（AI 编程助手）协助整理内核源码、[修复 FinaSU 驱动版本识别](https://github.com/starlight196/RMX3708_kernel_fina_susfs_nomount/commit/9f396a5b1e69c3ffba11f4ead2cf8494953befcf)，并验证浅克隆构建。
+
 ## 来源与许可
 
 [上游版本及工具记录](docs/sources.md) 列出了原工程各组件的提交号。各文件保留原有版权及许可声明，包括 [Linux](kernel_platform/common/COPYING)、[FinaSU 内核端](FinaSU/kernel/LICENSE)、[SUSFS](docs/licenses/SUSFS-LICENSE) 和 [NoMount](FinaSU/userspace/nomount/LICENSE) 的许可文件。
