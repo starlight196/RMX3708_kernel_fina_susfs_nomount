@@ -1,0 +1,10 @@
+Package: me.yuki.fina
+Verified official APK version: v2.1.0 (33447)
+Official source: https://github.com/LyraVoid/FinaSU/releases/tag/v2.1.0
+Release file: FinaSU_v2.1.0_33447-release.apk
+Verified release APK SHA-256:
+855e9ba2dbfa7633a51264ee6d2f7b034bcb0ae2fbd4e6ff1eda3ffeff931eaf
+APK Signature Scheme v2 signing certificate, DER length: 716 bytes (0x02cc)
+DER certificate SHA-256:
+2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458
+No second trust slot configured. The public signing certificate is different from the Kbuild fallback.

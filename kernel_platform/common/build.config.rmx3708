@@ -1,0 +1,9 @@
+# RMX3708, public 5.10.236 reference checkout. No version string overrides.
+. "${ROOT_DIR}/${KERNEL_DIR}/build.config.gki.aarch64"
+. "${ROOT_DIR}/rmx3708-config/finasu.env"
+. "${ROOT_DIR}/rmx3708-config/finasu-settings.sh"
+rmx3708_enable_builtin() {
+    rmx3708_apply_settings "${OUT_DIR}/.config" "${ROOT_DIR}/${KERNEL_DIR}" \
+        "${ROOT_DIR}/rmx3708-config/finasu-builtin.config"
+}
+append_cmd POST_DEFCONFIG_CMDS 'rmx3708_enable_builtin'
