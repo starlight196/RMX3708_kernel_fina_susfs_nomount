@@ -1,15 +1,18 @@
 # realme GT Neo5 240W · RMX3708
 
-这份仓库保存了在 RMX3708 上实测可启动的 Linux 5.10.236 内核源码，包含内置的 FinaSU、SUSFS 和 NoMount。适用记录限于这台设备与当时的固件。仓库仅收录源码和配置。
+本仓库收录 realme GT Neo5 240W 的 Linux 5.10.236 内核源码与设备配置，内置 FinaSU、SUSFS 和 NoMount。
 
-| 项目 | 实测构建记录 |
+## 当前版本
+
+| 组件 | 版本 |
 | --- | --- |
-| 机型 | realme GT Neo5 240W（RMX3708，SM8475） |
-| 测试固件 | `RMX3708_16.0.5.1320(CN01)`，Android 16 |
-| 内核基线 | realme Android B 公开源码，Linux 5.10.236。该固件的原厂内核为 5.10.246 |
-| FinaSU | v2.1.0，原构建驱动版本 33447 |
+| 目标机型 | realme GT Neo5 240W（RMX3708，SM8475） |
+| 内核基线 | realme Android B 公开源码，Linux 5.10.236 |
+| FinaSU | [v2.1.1](https://github.com/LyraVoid/FinaSU/releases/tag/v2.1.1)，驱动 33448，UAPI 7 |
 | SUSFS | v2.4.0，`gki-android12-5.10` |
 | NoMount | v2.4.0，来自 FinaSU 收录的内核端源码 |
+
+**管理器与驱动须配套更新到 v2.1.1。** [上游修复](https://github.com/LyraVoid/FinaSU/commit/19ab34b16668c09dc62a544b1d6f500712c61807)恢复了 fastbootd 救援、UID 策略快照和变更通知的接口编号。新旧版本都显示 UAPI 7，请同时核对驱动版本。新版管理器应显示 `33448-7`。
 
 ## 源码目录
 
@@ -19,17 +22,21 @@
 - [FinaSU/kernel](FinaSU/kernel)、[FinaSU/uapi](FinaSU/uapi) 和 [NoMount](FinaSU/userspace/nomount) 保存内核端所需的 FinaSU 文件。
 - [SUSFS](kernel_platform/common/fs/susfs.c) 和相关头文件已包含在 common 源码树中。
 
-## 快照范围
+## 历史实测记录
 
-原实测 boot 的内核段与构建输出 `Image` 逐字节一致。两者的 SHA-256 均为 `606b0797fa769d6f34828ebaedd54f7312200c37e7a8e4fc0a634450b5b85cae`。
+以下记录对应 FinaSU v2.1.0（33447），不代表 v2.1.1 已通过真机验证。
 
-仓库保留源码内容和可执行权限，将工程内链接改为相对路径。请使用支持符号链接和区分文件名大小写的文件系统。外部工具链只记录[路径映射](docs/tool-links.tsv)，不含本机工具、编译产物、分区备份、管理器 APK 或镜像。
+- 测试设备为 RMX3708，固件 `RMX3708_16.0.5.1320(CN01)`，Android 16，原厂内核为 5.10.246。
+- 原实测 boot 中的内核与当时的 `Image` 一致，SHA-256 为 `606b0797fa769d6f34828ebaedd54f7312200c37e7a8e4fc0a634450b5b85cae`。
+- [9f396a5b](https://github.com/starlight196/RMX3708_kernel_fina_susfs_nomount/commit/9f396a5b1e69c3ffba11f4ead2cf8494953befcf) 的浅克隆构建已在该设备上临时启动。不同提交生成的镜像哈希可能不同。
 
-## FinaSU 驱动版本
+## 构建与版本记录
 
-本仓库把 FinaSU 直接收录在源码树中。普通克隆和浅克隆都从 [snapshot-version.mk](FinaSU/kernel/snapshot-version.mk) 读取上游 v2.1.0 的版本信息。原独立仓库在提交 `4a9b5d6a` 时有 3,447 个提交，按上游公式得到驱动版本 `33447`，完整标识为 `v2.1.0-4a9b5d6a@HEAD`。若使用独立的 FinaSU Git 仓库，Kbuild 仍优先读取它的 Git 历史。
+仓库使用相对符号链接，请在支持符号链接和区分文件名大小写的文件系统上检出。外部工具链需按[路径映射](docs/tool-links.tsv)配置。仓库不含工具链、编译产物、管理器 APK 或镜像。
 
-更新驱动时，请从对应版本的完整 FinaSU 仓库同步提交数、标签、短提交号和分支信息。Linux 内核自身使用本仓库的提交号和时间戳。上面的镜像哈希与开机记录仅对应原始实测构建。
+普通克隆和浅克隆都从 [snapshot-version.mk](FinaSU/kernel/snapshot-version.mk) 读取 FinaSU 上游版本信息。提交 `19ab34b1` 的历史计数为 3,448，按上游公式得到驱动版本 `33448`，完整标识为 `v2.1.1-19ab34b1@HEAD`。若使用独立的 FinaSU Git 仓库，Kbuild 优先读取该仓库的 Git 历史。
+
+更新驱动时，请从对应版本的完整 FinaSU 仓库同步提交数、标签、短提交号和分支信息。Linux 内核自身使用本仓库的提交号和时间戳。
 
 ## 代码贡献者
 
