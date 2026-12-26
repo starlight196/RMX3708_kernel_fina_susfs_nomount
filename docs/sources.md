@@ -7,7 +7,7 @@
 | [realme common](https://github.com/realme-kernel-opensource/realme_GTneo5_GTneo5-240W_GT3-240W-AndroidB-common-source/commit/e30ca8ff10a00d0ca0f1f66f1b043d27006585cf) | `e30ca8ff10a00d0ca0f1f66f1b043d27006585cf` |
 | [realme kernel](https://github.com/realme-kernel-opensource/realme_GTneo5_GTneo5-240W_GT3-240W-AndroidB-kernel-source/commit/0fd25ffc87d9b4febcb3f43603d204f0a739f08c) | `0fd25ffc87d9b4febcb3f43603d204f0a739f08c` |
 | [realme vendor](https://github.com/realme-kernel-opensource/realme_GTneo5_GTneo5-240W_GT3-240W-AndroidB-vendor-source/commit/a4f6778f879057e73d719cb8b545e667152dd3ea) | `a4f6778f879057e73d719cb8b545e667152dd3ea` |
-| [FinaSU v2.1.1](https://github.com/LyraVoid/FinaSU/commit/19ab34b16668c09dc62a544b1d6f500712c61807) | `19ab34b16668c09dc62a544b1d6f500712c61807` |
+| [FinaSU v2.2.0](https://github.com/LyraVoid/FinaSU/commit/708bf72d7864dbcb3c20ff79f09b756e5ce587eb) | `708bf72d7864dbcb3c20ff79f09b756e5ce587eb` |
 | [SUSFS v2.4.0](https://gitlab.com/simonpunk/susfs4ksu/-/commit/6f9968f20f0afa11a21f40ed159262c3b3881c73) | `6f9968f20f0afa11a21f40ed159262c3b3881c73` |
 | [NoMount v2.4.0](https://github.com/maxsteeel/nomount/commit/950d2ca6193d26fcd460e39397c31758e04d06ae) | `950d2ca6193d26fcd460e39397c31758e04d06ae` |
 
