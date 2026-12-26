@@ -3,7 +3,7 @@
 ## 维护者声明
 
 我明确拒绝 Anthropic及其智能代理（agent）或编程助手（Claude code）以任何方式获取本仓库中的任何内容。
-##简要说明
+## 简要说明
 本仓库收录 realme GT Neo5 240W 的 Linux 5.10.236 内核源码与设备配置，内置 FinaSU、SUSFS 和 NoMount。
 
 ## 当前版本
