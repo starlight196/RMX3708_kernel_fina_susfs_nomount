@@ -35,7 +35,6 @@
 #include <asm/unistd.h>
 
 #ifdef CONFIG_KSU_SUSFS_SUS_PATH
-extern bool susfs_is_fuse_dirent_sus_path(struct super_block *sb, u64 ino);
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 0)
 extern bool susfs_is_inode_sus_path(struct mnt_idmap *idmap, struct inode *inode);
 #else
@@ -934,8 +933,9 @@ static bool ph_preserved_dirent_filter(struct file *dir, u64 ino)
     struct inode *inode = ilookup(sb, ino);
     bool hidden;
 
+    /* RMX3708 5.10 has no FUSE fallback. Keep uncached entries visible as in fs/readdir.c. */
     if (!inode)
-        return susfs_is_fuse_dirent_sus_path(sb, ino);
+        return false;
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 0)
     hidden = susfs_is_inode_sus_path(file_mnt_idmap(dir), inode);
 #else

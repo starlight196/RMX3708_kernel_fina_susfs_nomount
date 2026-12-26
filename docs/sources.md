@@ -13,6 +13,10 @@
 
 以上为原始基线，快照还包含本地改动。NoMount 对应文件及校验值见 [UPSTREAM.md](../FinaSU/userspace/nomount/UPSTREAM.md)。
 
+## RMX3708 兼容性调整
+
+FinaSU v2.2.0 引用的 FUSE 辅助函数在本机所用的 SUSFS 5.10 分支中缺失。此快照沿用本机内核的目录读取行为，找不到缓存 inode 时保留该目录项。未从其他内核移植该功能。
+
 ## 原构建环境
 
 Android Clang 12.0.5（r416183b，7284624），Linux x86_64。
