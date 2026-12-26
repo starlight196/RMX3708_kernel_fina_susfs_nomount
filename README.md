@@ -50,3 +50,9 @@
 ## 来源与许可
 
 [上游版本及工具记录](docs/sources.md) 列出了原工程各组件的提交号。各文件保留原有版权及许可声明，包括 [Linux](kernel_platform/common/COPYING)、[FinaSU 内核端](FinaSU/kernel/LICENSE)、[SUSFS](docs/licenses/SUSFS-LICENSE) 和 [NoMount](FinaSU/userspace/nomount/LICENSE) 的许可文件。
+
+### 关于 Anthropic 的声明
+
+本仓库维护者反对 Anthropic 抓取本仓库的内容，也反对其使用这些内容训练 Claude 或其他模型。
+
+此声明仅表达维护者的立场，不改变任何现有许可条款，也不限制现有许可证授予的权利。
