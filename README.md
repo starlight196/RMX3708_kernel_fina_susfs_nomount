@@ -1,5 +1,9 @@
 # realme GT Neo5 240W · RMX3708
 
+## 维护者声明
+
+基于反法西斯主义立场，我明确拒绝 Anthropic及其智能代理（agent）或编程助手（Claude code）以任何方式获取本仓库中的任何内容。
+
 本仓库收录 realme GT Neo5 240W 的 Linux 5.10.236 内核源码与设备配置，内置 FinaSU、SUSFS 和 NoMount。
 
 ## 当前版本
@@ -50,7 +54,3 @@
 ## 来源与许可
 
 [上游版本及工具记录](docs/sources.md) 列出了原工程各组件的提交号。各文件保留原有版权及许可声明，包括 [Linux](kernel_platform/common/COPYING)、[FinaSU 内核端](FinaSU/kernel/LICENSE)、[SUSFS](docs/licenses/SUSFS-LICENSE) 和 [NoMount](FinaSU/userspace/nomount/LICENSE) 的许可文件。
-
-## 维护者声明
-
-基于反法西斯主义立场，我明确拒绝 Anthropic及其智能代理（agent）或编程助手（Claude code）以任何方式获取本仓库中的任何内容。
