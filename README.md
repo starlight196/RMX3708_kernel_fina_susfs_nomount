@@ -12,11 +12,11 @@
 | --- | --- |
 | 目标机型 | realme GT Neo5 240W（RMX3708，SM8475） |
 | 内核基线 | realme Android B 公开源码，Linux 5.10.236 |
-| FinaSU | [v2.2.0](https://github.com/LyraVoid/FinaSU/releases/tag/v2.2.0)，驱动 33457，UAPI 7 |
+| FinaSU | [v2.2.1](https://github.com/LyraVoid/FinaSU/releases/tag/v2.2.1)，驱动 33463，UAPI 7 |
 | SUSFS | v2.4.0，`gki-android12-5.10` |
 | NoMount | v2.4.0，来自 FinaSU 收录的内核端源码 |
 
-[FinaSU v2.2.0 的发布说明](https://github.com/LyraVoid/FinaSU/releases/tag/v2.2.0)保留 UAPI 7。该项目使用内置驱动，管理器和内核分别更新。配套管理器应显示 `33457-7`。
+[FinaSU v2.2.1 的发布说明](https://github.com/LyraVoid/FinaSU/releases/tag/v2.2.1)保留 UAPI 7。该项目使用内置驱动，管理器和内核分别更新。配套管理器应显示 `33463-7`。
 
 ## 源码目录
 
@@ -42,7 +42,7 @@
 
 仓库使用相对符号链接，请在支持符号链接和区分文件名大小写的文件系统上检出。外部工具链需按[路径映射](docs/tool-links.tsv)配置。仓库不含工具链、编译产物、管理器 APK 或镜像。
 
-普通克隆和浅克隆都从 [snapshot-version.mk](FinaSU/kernel/snapshot-version.mk) 读取 FinaSU 上游版本信息。提交 `708bf72d` 的历史计数为 3,457，按上游公式得到驱动版本 `33457`，完整标识为 `v2.2.0-708bf72d@HEAD`。若使用独立的 FinaSU Git 仓库，Kbuild 优先读取该仓库的 Git 历史。
+普通克隆和浅克隆都从 [snapshot-version.mk](FinaSU/kernel/snapshot-version.mk) 读取 FinaSU 上游版本信息。提交 `1da3052f` 的历史计数为 3,463，按上游公式得到驱动版本 `33463`，完整标识为 `v2.2.1-1da3052f@HEAD`。若使用独立的 FinaSU Git 仓库，Kbuild 优先读取该仓库的 Git 历史。
 
 更新驱动时，请从对应版本的完整 FinaSU 仓库同步提交数、标签、短提交号和分支信息。Linux 内核自身使用本仓库的提交号和时间戳。
 
