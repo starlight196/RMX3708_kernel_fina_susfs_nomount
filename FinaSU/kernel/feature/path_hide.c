@@ -34,14 +34,6 @@
 #include <linux/version.h>
 #include <asm/unistd.h>
 
-#ifdef CONFIG_KSU_SUSFS_SUS_PATH
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 0)
-extern bool susfs_is_inode_sus_path(struct mnt_idmap *idmap, struct inode *inode);
-#else
-extern bool susfs_is_inode_sus_path(struct inode *inode);
-#endif
-#endif
-
 #include "hook/lsm_hook.h"
 #include "hook/patch_memory.h"
 #include "hook/syscall_hook.h"
@@ -52,7 +44,7 @@ extern bool susfs_is_inode_sus_path(struct inode *inode);
 #include "ksu.h"
 #include "util.h"
 
-#if defined(__aarch64__)
+#if defined(__aarch64__) && defined(__NR_openat2) && !defined(CONFIG_KSU_SUSFS_SUS_PATH)
 
 #ifndef fd_file
 #define fd_file(fd) ((fd).file)
@@ -704,8 +696,10 @@ static bool ph_path_is_marked(int dfd, const char __user *filename, const struct
         lookup |= LOOKUP_BENEATH;
     if (how->resolve & RESOLVE_IN_ROOT)
         lookup |= LOOKUP_IN_ROOT;
+#if defined(RESOLVE_CACHED) && defined(LOOKUP_CACHED)
     if (how->resolve & RESOLVE_CACHED)
         lookup |= LOOKUP_CACHED;
+#endif
     ret = user_path_at(dfd, filename, lookup, &path);
     if (ret)
         return false;
@@ -926,30 +920,6 @@ static bool ph_emit_dirent(struct ph_dirent_ctx *dctx, const char *name, int nam
     return true;
 }
 
-static bool ph_preserved_dirent_filter(struct file *dir, u64 ino)
-{
-#ifdef CONFIG_KSU_SUSFS_SUS_PATH
-    struct super_block *sb = file_inode(dir)->i_sb;
-    struct inode *inode = ilookup(sb, ino);
-    bool hidden;
-
-    /* RMX3708 5.10 has no FUSE fallback. Keep uncached entries visible as in fs/readdir.c. */
-    if (!inode)
-        return false;
-#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 6, 0)
-    hidden = susfs_is_inode_sus_path(file_mnt_idmap(dir), inode);
-#else
-    hidden = susfs_is_inode_sus_path(inode);
-#endif
-    iput(inode);
-    return hidden;
-#else
-    (void)dir;
-    (void)ino;
-    return false;
-#endif
-}
-
 static bool ph_filldir_continue(struct ph_dirent_ctx *dctx, const char *name, int name_len, loff_t offset, u64 ino,
                                 unsigned int d_type)
 {
@@ -959,8 +929,6 @@ static bool ph_filldir_continue(struct ph_dirent_ctx *dctx, const char *name, in
     }
     if (dctx->prev_reclen && signal_pending(current))
         return false;
-    if (ph_preserved_dirent_filter(dctx->dir, ino))
-        return true;
     if (ph_rule_matches_set(dctx->set, dctx->dir, name, name_len, ino))
         return true;
     return ph_emit_dirent(dctx, name, name_len, offset, ino, d_type);

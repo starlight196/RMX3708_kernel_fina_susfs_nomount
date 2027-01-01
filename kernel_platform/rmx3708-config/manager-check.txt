@@ -1,9 +1,9 @@
 Package: me.yuki.fina
-Verified official APK version: v2.2.1 (33463)
-Official source: https://github.com/LyraVoid/FinaSU/releases/tag/v2.2.1
-Release file: FinaSU_v2.2.1_33463-release.apk
+Verified official APK version: v2.3.0 (33493)
+Official source: https://github.com/LyraVoid/FinaSU/releases/tag/v2.3.0
+Release file: FinaSU_v2.3.0_33493-release.apk
 Verified release APK SHA-256:
-bd5d400c924ffd3d04065ffa03c648eb50dea50385c7a7fa0cfbeac02ae9cea8
+d8733274721493cf10f91cbe754080de3cea0469aeef6030087f0e128b71d441
 APK Signature Scheme v2 signing certificate, DER length: 716 bytes (0x02cc)
 DER certificate SHA-256:
 2d89b50aaf1db013c2b6738f973f48b62ea21a3a8d7216bfec3521065d448458

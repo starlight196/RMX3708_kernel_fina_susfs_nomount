@@ -7,15 +7,15 @@
 | [realme common](https://github.com/realme-kernel-opensource/realme_GTneo5_GTneo5-240W_GT3-240W-AndroidB-common-source/commit/e30ca8ff10a00d0ca0f1f66f1b043d27006585cf) | `e30ca8ff10a00d0ca0f1f66f1b043d27006585cf` |
 | [realme kernel](https://github.com/realme-kernel-opensource/realme_GTneo5_GTneo5-240W_GT3-240W-AndroidB-kernel-source/commit/0fd25ffc87d9b4febcb3f43603d204f0a739f08c) | `0fd25ffc87d9b4febcb3f43603d204f0a739f08c` |
 | [realme vendor](https://github.com/realme-kernel-opensource/realme_GTneo5_GTneo5-240W_GT3-240W-AndroidB-vendor-source/commit/a4f6778f879057e73d719cb8b545e667152dd3ea) | `a4f6778f879057e73d719cb8b545e667152dd3ea` |
-| [FinaSU v2.2.1](https://github.com/LyraVoid/FinaSU/commit/1da3052fbf4020d8887cd405555512fb7f7e42b6) | `1da3052fbf4020d8887cd405555512fb7f7e42b6` |
+| [FinaSU v2.3.0](https://github.com/LyraVoid/FinaSU/commit/34e9932bf49b947e40475aea4b28d512b0a89777) | `34e9932bf49b947e40475aea4b28d512b0a89777` |
 | [SUSFS v2.4.0](https://gitlab.com/simonpunk/susfs4ksu/-/commit/6f9968f20f0afa11a21f40ed159262c3b3881c73) | `6f9968f20f0afa11a21f40ed159262c3b3881c73` |
-| [NoMount v2.4.0](https://github.com/maxsteeel/nomount/commit/950d2ca6193d26fcd460e39397c31758e04d06ae) | `950d2ca6193d26fcd460e39397c31758e04d06ae` |
+| [NoMount v2.4.1](https://github.com/maxsteeel/nomount/commit/76dd549067e6b17eab588fd16cb88984cbe1f517) | `76dd549067e6b17eab588fd16cb88984cbe1f517` |
 
 以上为原始基线，快照还包含本地改动。NoMount 对应文件及校验值见 [UPSTREAM.md](../FinaSU/userspace/nomount/UPSTREAM.md)。
 
 ## RMX3708 兼容性调整
 
-FinaSU v2.2.1 引用的 FUSE 辅助函数在本机所用的 SUSFS 5.10 分支中缺失。此快照沿用本机内核的目录读取行为，找不到缓存 inode 时保留该目录项。未从其他内核移植该功能。
+FinaSU v2.3.0 已移除旧版对缺失的 FUSE 辅助函数的引用，因此本次采用上游对应文件。保留 RMX3708 的内核配置、SUSFS 适配和快照版本记录。
 
 ## 原构建环境
 
